@@ -303,6 +303,24 @@ html.tw3d .ecard .thumb .fallback3d{display:none}
 #twHome3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .real3d.twgl-on img,.hero-media.twgl-on img{opacity:0}
 .real3d img,.hero-media img{transition:opacity .35s ease}
+
+/* HERO OVERLAY FIX — 3D motion sab ka barkarar, lekin hero headline/buttons
+   canvas ke UPAR. Pehle #twHome3d (z-index:6, fixed) poori hero par draw hota
+   tha aur .hero{isolation:isolate} ki wajah se .hero-in ka z-index usi ke
+   andar band tha, is liye 3D character/particles headline aur buttons ke
+   upar aa jate thay. Ab stacking order saaf hai:
+   hero-media fallback (0) < glow (1) < 3D canvas (6) < shade gradient (7)
+   < headline/buttons (10) < header (80).
+   Shade canvas ke upar hai taake character ka left/bottom hissa text ke
+   peeche softly fade ho — text character par nahi, character text ke peeche. */
+.hero{isolation:auto}
+.hero-media{z-index:0}
+.hero::after{z-index:1}
+.hero::before{z-index:7;pointer-events:none}
+.hero>.wrap{position:relative;z-index:10}
+.hero-in{position:relative;z-index:10;pointer-events:auto}
+.hero h1,.hero .sub,.hero .eyebrow,.hero .value-row{text-shadow:0 2px 24px rgba(7,10,18,.85)}
+.hero-ctas a{position:relative;z-index:11}
 </style></head>
 <body>
 <header><div class="wrap nav">
