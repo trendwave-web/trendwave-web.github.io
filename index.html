@@ -287,17 +287,22 @@ html.tw3d .ecard .thumb .fallback3d{display:none}
    as the virtual camera orbits slowly + follows pointer/scroll. Foreground/background
    separation is what reads as the character coming out of the screen. */
 .ecard .thumb.real3d,.card .stage3d.real3d{aspect-ratio:4/3!important;height:auto!important;position:relative;overflow:hidden;background:#070A12;perspective:950px;perspective-origin:50% 42%;isolation:isolate}
-.ecard .thumb.real3d::before,.card .stage3d.real3d::before{content:"";position:absolute;inset:-7%;z-index:0;pointer-events:none;background-image:var(--img);background-size:cover;background-position:center;filter:blur(16px) brightness(.62) saturate(1.12);transform:translate3d(calc(var(--camx,0)*-16px),calc(var(--camy,0)*-11px),-80px) rotateY(calc(var(--camx,0)*-3deg)) rotateX(calc(var(--camy,0)*2.4deg));will-change:transform}
-.ecard .thumb.real3d img,.card .stage3d.real3d img{position:relative;z-index:1;width:94%;height:94%;margin:3%;object-fit:contain!important;object-position:center!important;display:block;transform:translate3d(calc(var(--camx,0)*11px),calc(var(--camy,0)*8px),55px) rotateY(calc(var(--camx,0)*7.5deg)) rotateX(calc(var(--camy,0)*-6deg));transform-origin:50% 52%;transform-style:preserve-3d;filter:drop-shadow(calc(var(--camx,0)*-18px) 26px 26px rgba(0,0,0,.58)) contrast(1.07) saturate(1.05) brightness(1.02);will-change:transform}
-.ecard .thumb.real3d::after,.card .stage3d.real3d::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(460px 280px at calc(50% + var(--camx,0)*22%) calc(40% + var(--camy,0)*18%),rgba(255,255,255,.14),transparent 62%),radial-gradient(6px 6px at 12% 22%,rgba(66,217,255,.85),transparent 70%),radial-gradient(5px 5px at 86% 18%,rgba(227,91,239,.85),transparent 70%),radial-gradient(5px 5px at 78% 80%,rgba(57,139,255,.8),transparent 70%);box-shadow:inset 0 -46px 58px -34px rgba(7,10,18,.85),inset 0 0 0 1px rgba(255,255,255,.07)}
+.ecard .thumb.real3d::before,.card .stage3d.real3d::before{content:"";position:absolute;inset:-7%;z-index:0;pointer-events:none;background-image:var(--img);background-size:cover;background-position:center;filter:blur(16px) brightness(.62) saturate(1.12);}
+.ecard .thumb.real3d img,.card .stage3d.real3d img{position:relative;z-index:1;width:94%;height:94%;margin:3%;object-fit:contain!important;object-position:center!important;display:block;filter:contrast(1.07) saturate(1.05) brightness(1.02)}
+.ecard .thumb.real3d::after,.card .stage3d.real3d::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(6px 6px at 12% 22%,rgba(66,217,255,.85),transparent 70%),radial-gradient(5px 5px at 86% 18%,rgba(227,91,239,.85),transparent 70%),radial-gradient(5px 5px at 78% 80%,rgba(57,139,255,.8),transparent 70%);box-shadow:inset 0 -46px 58px -34px rgba(7,10,18,.85),inset 0 0 0 1px rgba(255,255,255,.07)}
 @media(max-width:640px){.ecard .thumb.real3d,.card .stage3d.real3d{aspect-ratio:4/3!important}}
-@media(prefers-reduced-motion:reduce){.ecard .thumb.real3d::before,.card .stage3d.real3d::before{transform:translateZ(-80px)}.ecard .thumb.real3d img,.card .stage3d.real3d img{transform:translateZ(55px)}}
+
 
 /* toolkit + hero share the same depth camera (no pop-up lift anywhere below Trending) */
-.tool{transform:perspective(900px) translateZ(28px) rotateY(calc(var(--camx,0)*5deg)) rotateX(calc(var(--camy,0)*-4deg));box-shadow:calc(var(--camx,0)*-14px) 22px 44px rgba(0,0,0,.4)}
-.hero-media{perspective:1100px}
-.hero-media img{transform:translate3d(calc(var(--camx,0)*9px),calc(var(--camy,0)*6px),40px) rotateY(calc(var(--camx,0)*2.6deg)) rotateX(calc(var(--camy,0)*-1.8deg));will-change:transform}
-@media(prefers-reduced-motion:reduce){.tool,.hero-media img{transform:none}}
+.tool{box-shadow:0 22px 44px rgba(0,0,0,.4)}
+
+
+
+/* Asal Three.js 3D: shared WebGL canvas, scissor-clipped per character.
+   Flat img hides only after its 3D texture is ready (fallback otherwise). */
+#twHome3d{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.real3d.twgl-on img,.hero-media.twgl-on img{opacity:0}
+.real3d img,.hero-media img{transition:opacity .35s ease}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -390,33 +395,6 @@ document.getElementById('subForm').addEventListener('submit',e=>{e.preventDefaul
 </script>
 
 
-<script>
-(function(){
- var els=[].slice.call(document.querySelectorAll('.real3d,.tool,.hero-media'));
- els.forEach(function(el,i){var img=el.querySelector('img');if(img)el.style.setProperty('--img','url("'+img.getAttribute('src')+'")');el._phase=i*1.37;el._px=0;el._py=0;el._hover=0;});
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- els.forEach(function(el){
-  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el._px=((e.clientX-r.left)/r.width-.5)*2;el._py=((e.clientY-r.top)/r.height-.5)*2;el._hover=1;});
-  el.addEventListener('pointerleave',function(){el._px=0;el._py=0;el._hover=0;});
- });
- var visible=new Set(),raf=null;
- function frame(t){
-  raf=null;
-  visible.forEach(function(el){
-   var r=el.getBoundingClientRect();
-   var scrollCam=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/(innerHeight/2)));
-   var orbitX=Math.sin(t/2600+el._phase)*.55, orbitY=Math.cos(t/3400+el._phase)*.38;
-   var camx=orbitX+el._px*.85, camy=orbitY+scrollCam*.45+el._py*.7;
-   el.style.setProperty('--camx',camx.toFixed(3));
-   el.style.setProperty('--camy',camy.toFixed(3));
-  });
-  if(visible.size)raf=requestAnimationFrame(frame);
- }
- var io=new IntersectionObserver(function(entries){
-  entries.forEach(function(en){if(en.isIntersecting)visible.add(en.target);else visible.delete(en.target);});
-  if(visible.size&&!raf)raf=requestAnimationFrame(frame);
- },{rootMargin:'120px'});
- els.forEach(function(el){io.observe(el);});
-})();
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/trendwave-home-3d.js" defer></script>
 </body></html>
