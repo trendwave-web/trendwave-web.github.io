@@ -202,7 +202,7 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,10,18,.72);backdrop-fi
 /* category 3D cards: model on top, ALL text below — nothing over the character */
 .cats{margin-top:-8px;padding-top:56px}
 .card{display:flex;flex-direction:column;min-height:0;background:var(--panel);border:1px solid rgba(164,176,197,.18);border-radius:24px;transition:transform .3s,border-color .3s,box-shadow .3s}
-.card:hover{transform:translateY(-5px);border-color:rgba(66,217,255,.5);box-shadow:0 28px 60px rgba(0,0,0,.45)}
+.card:hover{border-color:rgba(66,217,255,.5);box-shadow:0 28px 60px rgba(0,0,0,.45)}
 .card::after{display:none}
 .card .stage3d{position:relative;height:300px;flex:none;overflow:hidden}
 .card .stage3d canvas{position:absolute;inset:0}
@@ -213,10 +213,10 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,10,18,.72);backdrop-fi
 .trend-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:22px}
 .trend-side{display:grid;gap:22px}
 .ecard{display:flex;flex-direction:column;background:var(--panel);border:1px solid rgba(164,176,197,.16);border-radius:22px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
-.ecard:hover{transform:translateY(-4px);border-color:rgba(66,217,255,.45);box-shadow:0 24px 54px rgba(0,0,0,.42)}
+.ecard:hover{border-color:rgba(66,217,255,.45);box-shadow:0 24px 54px rgba(0,0,0,.42)}
 .ecard .thumb{aspect-ratio:16/9;overflow:hidden;flex:none;background:var(--bg2)}
 .ecard .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.ecard:hover .thumb img{transform:scale(1.06)}
+
 .ecard.featured .thumb{aspect-ratio:16/8.2}
 .ecard .body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
@@ -247,7 +247,7 @@ header{position:sticky;top:0;z-index:80;background:rgba(7,10,18,.72);backdrop-fi
 /* toolkit */
 .toolkit{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .tool{background:var(--panel);border:1px solid rgba(164,176,197,.16);border-radius:20px;padding:26px;transition:transform .3s,border-color .3s}
-.tool:hover{transform:translateY(-4px);border-color:rgba(66,217,255,.45)}
+.tool:hover{border-color:rgba(66,217,255,.45)}
 .tool .ic{font-size:30px;margin-bottom:16px}
 .tool h3{font-size:18px;margin-bottom:10px}
 .tool p{color:var(--muted);font-size:14px;line-height:1.65}
@@ -263,7 +263,6 @@ footer{border-top:1px solid rgba(164,176,197,.16);background:#05080F;padding:72p
 .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid rgba(164,176,197,.14);margin-top:48px;padding-top:26px;color:#77839B;font-size:13px}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 @media(max-width:1000px){.cards3,.cards4,.toolkit{grid-template-columns:1fr 1fr}.trend-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.universe{padding:34px 26px}}
-.ecard:nth-child(2n) .real3d img,.card:nth-child(2n) .real3d img{animation-delay:-1.6s}.ecard:nth-child(3n) .real3d img,.card:nth-child(3n) .real3d img{animation-delay:-3.1s}
 @media(max-width:640px){.cards3,.cards4,.toolkit{grid-template-columns:1fr}.section{padding:60px 0 4px}.card .stage3d{height:260px}.foot{grid-template-columns:1fr}.universe{padding:28px 20px;border-radius:22px}}
 
 /* thumb variation so repeated category art does not look identical */
@@ -280,21 +279,25 @@ footer{border-top:1px solid rgba(164,176,197,.16);background:#05080F;padding:72p
 .ecard .thumb .fallback3d{position:absolute;inset:0;width:100%;height:100%}
 html.tw3d .ecard .thumb .fallback3d{display:none}
 #gaming3dOverlay{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.ecard:nth-child(2n) .real3d img,.card:nth-child(2n) .real3d img{animation-delay:-1.6s}.ecard:nth-child(3n) .real3d img,.card:nth-child(3n) .real3d img{animation-delay:-3.1s}
 @media(max-width:640px){.ecard .thumb{aspect-ratio:4/3!important}.ecard.featured .thumb{aspect-ratio:4/3!important}}
 
-/* REALISTIC CHARACTERS — original AAA-style, full frame, beyond-the-box depth */
-.ecard .thumb.real3d,.card .stage3d.real3d{aspect-ratio:4/3!important;height:auto!important;position:relative;overflow:hidden;background:#070A12;perspective:900px;isolation:isolate}
-.ecard .thumb.real3d img,.card .stage3d.real3d img{width:100%;height:100%;object-fit:contain!important;object-position:center!important;display:block;transform:translateZ(70px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .35s ease;animation:tw9d 4.8s ease-in-out infinite alternate;filter:drop-shadow(0 28px 28px rgba(0,0,0,.55)) saturate(1.08) contrast(1.04);will-change:transform}
-.ecard .thumb.real3d::before,.card .stage3d.real3d::before{content:"";position:absolute;inset:-18%;z-index:2;pointer-events:none;background:radial-gradient(420px 260px at var(--mx,50%) var(--my,42%),rgba(255,255,255,.20),transparent 62%);mix-blend-mode:screen;transition:opacity .3s}
-.ecard .thumb.real3d::after,.card .stage3d.real3d::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 -54px 64px -34px rgba(7,10,18,.88),inset 0 0 0 1px rgba(255,255,255,.08);background:radial-gradient(7px 7px at 12% 22%,rgba(66,217,255,.95),transparent 70%),radial-gradient(5px 5px at 86% 18%,rgba(227,91,239,.95),transparent 70%),radial-gradient(6px 6px at 78% 78%,rgba(57,139,255,.9),transparent 70%),radial-gradient(4px 4px at 18% 82%,rgba(255,255,255,.9),transparent 70%);animation:twFloat 5s ease-in-out infinite alternate}
-@keyframes twFloat{from{transform:translateY(4px)}to{transform:translateY(-6px)}}
-.ecard:hover .thumb.real3d img,.card:hover .stage3d.real3d img{animation-play-state:paused;transform:translateZ(130px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.07)}
-@keyframes tw9d{0%{transform:translateZ(35px) translateY(6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.985)}55%{transform:translateZ(95px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.035)}100%{transform:translateZ(125px) translateY(-10px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.06)}}
-.real3d img{transform-origin:50% 55%}
-.ecard:nth-child(2n) .real3d img,.card:nth-child(2n) .real3d img{animation-delay:-1.6s}.ecard:nth-child(3n) .real3d img,.card:nth-child(3n) .real3d img{animation-delay:-3.1s}
+/* REALISTIC CHARACTERS — 9D depth camera motion, NO pop-up: no scale, no bounce, no translateY lift.
+   Layered depth: blurred scene layer sits behind at translateZ(-80px) and drifts opposite the
+   character plane at translateZ(55px); the plane turns in real 3D space (rotateX/rotateY)
+   as the virtual camera orbits slowly + follows pointer/scroll. Foreground/background
+   separation is what reads as the character coming out of the screen. */
+.ecard .thumb.real3d,.card .stage3d.real3d{aspect-ratio:4/3!important;height:auto!important;position:relative;overflow:hidden;background:#070A12;perspective:950px;perspective-origin:50% 42%;isolation:isolate}
+.ecard .thumb.real3d::before,.card .stage3d.real3d::before{content:"";position:absolute;inset:-7%;z-index:0;pointer-events:none;background-image:var(--img);background-size:cover;background-position:center;filter:blur(16px) brightness(.62) saturate(1.12);transform:translate3d(calc(var(--camx,0)*-16px),calc(var(--camy,0)*-11px),-80px) rotateY(calc(var(--camx,0)*-3deg)) rotateX(calc(var(--camy,0)*2.4deg));will-change:transform}
+.ecard .thumb.real3d img,.card .stage3d.real3d img{position:relative;z-index:1;width:94%;height:94%;margin:3%;object-fit:contain!important;object-position:center!important;display:block;transform:translate3d(calc(var(--camx,0)*11px),calc(var(--camy,0)*8px),55px) rotateY(calc(var(--camx,0)*7.5deg)) rotateX(calc(var(--camy,0)*-6deg));transform-origin:50% 52%;transform-style:preserve-3d;filter:drop-shadow(calc(var(--camx,0)*-18px) 26px 26px rgba(0,0,0,.58)) contrast(1.07) saturate(1.05) brightness(1.02);will-change:transform}
+.ecard .thumb.real3d::after,.card .stage3d.real3d::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(460px 280px at calc(50% + var(--camx,0)*22%) calc(40% + var(--camy,0)*18%),rgba(255,255,255,.14),transparent 62%),radial-gradient(6px 6px at 12% 22%,rgba(66,217,255,.85),transparent 70%),radial-gradient(5px 5px at 86% 18%,rgba(227,91,239,.85),transparent 70%),radial-gradient(5px 5px at 78% 80%,rgba(57,139,255,.8),transparent 70%);box-shadow:inset 0 -46px 58px -34px rgba(7,10,18,.85),inset 0 0 0 1px rgba(255,255,255,.07)}
 @media(max-width:640px){.ecard .thumb.real3d,.card .stage3d.real3d{aspect-ratio:4/3!important}}
-@media(prefers-reduced-motion:reduce){.ecard .thumb.real3d::after,.card .stage3d.real3d::after{animation:none}.ecard .thumb.real3d img,.card .stage3d.real3d img{transition:none;transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.ecard .thumb.real3d::before,.card .stage3d.real3d::before{transform:translateZ(-80px)}.ecard .thumb.real3d img,.card .stage3d.real3d img{transform:translateZ(55px)}}
+
+/* toolkit + hero share the same depth camera (no pop-up lift anywhere below Trending) */
+.tool{transform:perspective(900px) translateZ(28px) rotateY(calc(var(--camx,0)*5deg)) rotateX(calc(var(--camy,0)*-4deg));box-shadow:calc(var(--camx,0)*-14px) 22px 44px rgba(0,0,0,.4)}
+.hero-media{perspective:1100px}
+.hero-media img{transform:translate3d(calc(var(--camx,0)*9px),calc(var(--camy,0)*6px),40px) rotateY(calc(var(--camx,0)*2.6deg)) rotateX(calc(var(--camy,0)*-1.8deg));will-change:transform}
+@media(prefers-reduced-motion:reduce){.tool,.hero-media img{transform:none}}
 </style></head>
 <body>
 <header><div class="wrap nav">
@@ -388,12 +391,32 @@ document.getElementById('subForm').addEventListener('submit',e=>{e.preventDefaul
 
 
 <script>
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-document.querySelectorAll('.real3d').forEach(function(el){
- el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- el.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg');el.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');
- el.style.setProperty('--mx',(x*100)+'%');el.style.setProperty('--my',(y*100)+'%');});
- el.addEventListener('pointerleave',function(){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');});
-});})();
+(function(){
+ var els=[].slice.call(document.querySelectorAll('.real3d,.tool,.hero-media'));
+ els.forEach(function(el,i){var img=el.querySelector('img');if(img)el.style.setProperty('--img','url("'+img.getAttribute('src')+'")');el._phase=i*1.37;el._px=0;el._py=0;el._hover=0;});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ els.forEach(function(el){
+  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el._px=((e.clientX-r.left)/r.width-.5)*2;el._py=((e.clientY-r.top)/r.height-.5)*2;el._hover=1;});
+  el.addEventListener('pointerleave',function(){el._px=0;el._py=0;el._hover=0;});
+ });
+ var visible=new Set(),raf=null;
+ function frame(t){
+  raf=null;
+  visible.forEach(function(el){
+   var r=el.getBoundingClientRect();
+   var scrollCam=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/(innerHeight/2)));
+   var orbitX=Math.sin(t/2600+el._phase)*.55, orbitY=Math.cos(t/3400+el._phase)*.38;
+   var camx=orbitX+el._px*.85, camy=orbitY+scrollCam*.45+el._py*.7;
+   el.style.setProperty('--camx',camx.toFixed(3));
+   el.style.setProperty('--camy',camy.toFixed(3));
+  });
+  if(visible.size)raf=requestAnimationFrame(frame);
+ }
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting)visible.add(en.target);else visible.delete(en.target);});
+  if(visible.size&&!raf)raf=requestAnimationFrame(frame);
+ },{rootMargin:'120px'});
+ els.forEach(function(el){io.observe(el);});
+})();
 </script>
 </body></html>
